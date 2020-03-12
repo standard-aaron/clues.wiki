@@ -2,7 +2,7 @@ To estimate selection at your SNP of interest, `clues` relies on MCMC samples of
 
 ## 1. Running `Relate` and `SampleBranchLengths.sh`
 
-(We recommend the reader first consult the documentation for `Relate` already available at https://myersgroup.github.io/relate/. We use the same data formats (e.g. `.haps`, `.coal`) as `Relate`, and descriptions of these can be found on their site.)
+(We recommend the reader first consult the documentation for `Relate` already available at https://myersgroup.github.io/relate/. We use the same data formats (e.g. `.haps`, `.coal`, `genetic_map.txt`) as `Relate`, and descriptions of these can be found on their site.)
 
 First, you should run `Relate` on your phased data (e.g. `relate.haps`):
 
@@ -14,7 +14,11 @@ $ PATH_TO_RELATE/bin/Relate --mode All \
         --map example/genetic_map.txt \
         --coal example/example.coal -m 1e-8 \
         -o example/relate
+```
 
+Note that you should make sure your genetic map, .sample file, .coal file, and mutation rate are designed/tuned appropriately to your data! By no means should you just use the files/default numbers in this tutorial!
+
+```
 $ PATH_TO_RELATE/scripts/SampleBranchLengths/SampleBranchLengths.sh \
         -i example/relate \
         -o example/relate_resample \
