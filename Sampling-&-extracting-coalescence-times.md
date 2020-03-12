@@ -9,8 +9,8 @@ First, you should run `Relate` on your phased data (e.g. `relate.haps`):
 
 ```
 $ relate_v1.0.11_x86_64_static/bin/Relate --mode All \
-        --haps example/relate.haps \
-        --sample example/relate.sample \
+        --haps example/example.haps \
+        --sample example/example.sample \
         --map example/genetic_map.txt \
         --coal example/example.coal -m 1e-8 \
         -o example/relate
@@ -33,7 +33,7 @@ Note that `--first_bp` and `--last_bp` must both refer to the site of interest, 
 
 After step 1, run the following script found in `clues/`:
 
-`python extract_coals.py --tree example/relate_resample.newick --haps example/relate.haps --posn 500000 --derivedAllele T --out example/out`
+`python extract_coals.py --tree example/relate_resample.newick --haps example/example.haps --posn 500000 --derivedAllele T --out example/out`
 
 This will create two output files, `example/out.der.npy` and `example/out.anc.npy`, which are used as input to `inference.py`.
 
