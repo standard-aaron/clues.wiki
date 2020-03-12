@@ -33,8 +33,10 @@ Note that `--first_bp` and `--last_bp` must both refer to the site of interest, 
 
 After step 1, run the following script found in `clues/`:
 
-`python extract_coals.py --tree example/relate_resample.newick --haps example/example.haps --posn 500000 --derivedAllele T --out example/out`
+`python extract_coals.py --tree example/relate_resample.newick --haps example/example.haps --posn 500000 --derivedAllele T --out example/example`
 
-This will create two output files, `example/out.der.npy` and `example/out.anc.npy`, which are used as input to `inference.py`.
+where `--posn` and `--derivedAllele` are the position and derived allele of the SNP of interest (Note: you can actually set either allele as derived, but this will polarize the sign of the selection coefficient.)
+
+This will create two output files, `example/example.der.npy` and `example/example.anc.npy`, which are used as input to `inference.py`.
 
 Note that `extract_coals.py` can take some time to run -- you may want to use the `--thin` option if in the previous step (sampling branch lengths) you set `--num_samples` to be large. 
