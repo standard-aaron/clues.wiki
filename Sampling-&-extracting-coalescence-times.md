@@ -8,14 +8,14 @@ First, you should run `Relate` on your phased data (e.g. `relate.haps`):
 
 
 ```
-$ relate_v1.0.11_x86_64_static/bin/Relate --mode All \
+$ PATH_TO_RELATE/bin/Relate --mode All \
         --haps example/example.haps \
         --sample example/example.sample \
         --map example/genetic_map.txt \
         --coal example/example.coal -m 1e-8 \
         -o example/relate
 
-$ relate_v1.0.11_x86_64_static/scripts/SampleBranchLengths/SampleBranchLengths.sh \
+$ PATH_TO_RELATE/scripts/SampleBranchLengths/SampleBranchLengths.sh \
         -i example/relate \
         -o example/relate_resample \
         -m 1e-8 --coal example/example.coal \
