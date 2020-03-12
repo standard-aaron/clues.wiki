@@ -8,10 +8,33 @@ First, you should run `Relate` on your phased data (e.g. `relate.haps`):
 
 
 ```
-$ relate_v1.0.11_x86_64_static/bin/Relate --mode All --haps example/relate.haps --sample example/relate.sample --map example/genetic_map.txt -N 20000 -m 1e-8 -o example/relate
+$ relate_v1.0.11_x86_64_static/bin/Relate --mode All \
+        --haps example/relate.haps \
+        --sample example/relate.sample \
+        --map example/genetic_map.txt \
+        --coal example/example.coal -m 1e-8 \
+        -o example/relate
 
-$ relate_v1.0.11_x86_64_static/scripts/SampleBranchLengths/SampleBranchLengths.sh -i example/relate -o example/relate_resample -m 1e-8 --coal example/example.coal --num_samples <M> --first_bp <posn> --last_bp <posn>
+$ relate_v1.0.11_x86_64_static/scripts/SampleBranchLengths/SampleBranchLengths.sh \
+        -i example/relate \
+        -o example/relate_resample \
+        -m 1e-8 --coal example/example.coal \
+        --num_samples 100 \
+        --first_bp 500000 --last_bp 500000
 ```
 
+This creates an output file `relate_resample.newick`. 
 
+Please consult the Relate documentation for detailed descriptions of all of these options!
 
+Note that `--first_bp` and `--last_bp` must both refer to the site of interest, which must be polymorphic in the `.haps` file.
+
+## 2. Extracting coalescence times using `extract_coals.py`
+
+After step 1, run the following script found in `clues/`:
+
+`python extract_coals.py --tree example/relate_resample.newick --haps example/relate.haps --posn 500000 --derivedAllele T --out example/out`
+
+This will create two output files, `example/out.der.npy` and `example/out.anc.npy`, which are used as input to `inference.py`.
+
+Note that `extract_coals.py` can take some time to run -- you may want to use the `--thin` option if in the previous step (sampling branch lengths) you set `--num_samples` to be large. 
