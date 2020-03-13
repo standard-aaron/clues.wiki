@@ -45,4 +45,4 @@ where `--posn` and `--derivedAllele` are the position and derived allele of the 
 
 This will create two output files, `example/example.der.npy` and `example/example.anc.npy`, which are used as input to `inference.py`.
 
-Note that `extract_coals.py` can take some time to run -- you may want to use the `--thin` option if in the previous step (sampling branch lengths) you set `--num_samples` to be large. 
+Note that `extract_coals.py` can take some time to run -- you may want to use the `--thin` option if in the previous step (sampling branch lengths) you set `--num_samples` to be large. *I recommend using ≥20 MCMC samples*, at least as a first pass. 
