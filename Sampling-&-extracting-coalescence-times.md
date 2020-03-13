@@ -18,6 +18,8 @@ $ PATH_TO_RELATE/bin/Relate --mode All \
 
 Note that you should make sure your genetic map, .sample file, .coal file, and mutation rate are designed/tuned appropriately to your data! By no means should you just use the files/default numbers in this tutorial!
 
+Next, run `SampleBranchLengths.sh` (a `Relate` 'add-on' module; [docs here](https://myersgroup.github.io/relate/modules.html#SampleBranchLengths))
+
 ```
 $ PATH_TO_RELATE/scripts/SampleBranchLengths/SampleBranchLengths.sh \
         -i example/relate \
