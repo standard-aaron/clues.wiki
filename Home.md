@@ -1,4 +1,4 @@
-Welcome to the `clues` wiki!
+Welcome to the `clues` Wiki!
 
 (Because Github won't let me order the pages in the sidebar, here is a rough order the steps to running `clues`, and the order in which you should read the pages in this Wiki):
 
