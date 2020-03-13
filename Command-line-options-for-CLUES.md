@@ -1,3 +1,7 @@
+### Output
+
+By default, `clues` does not save any output files. To specify output, use `--out <OUTFILE>`. See '`clues` output and Plotting trajectories` for more details on the format/content of the output files.
+
 ### Population size changes
 
 Usage: `python inference.py --times example/example -N <DIPLOID_POPSIZE>`, 
