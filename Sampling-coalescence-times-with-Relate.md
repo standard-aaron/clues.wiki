@@ -1,3 +1,5 @@
+** NOTE: This step requires Relate v.1.1. Please check you are using that version.
+
 To estimate selection at your SNP of interest, `clues` relies on MCMC samples of the gene tree at the SNP. (1) We perform this using the `SampleBranchLengths.sh` module of `Relate`. (2) Then we extract coalescence times from this tree, which are the input for `clues`. Here we will demonstrate both steps in a short tutorial.
 
 ## Running `Relate` and `SampleBranchLengths.sh`
