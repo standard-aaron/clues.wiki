@@ -32,10 +32,8 @@ $ PATH_TO_RELATE/scripts/SampleBranchLengths/SampleBranchLengths.sh \
         --first_bp 500000 --last_bp 500000
 ```
 
-This creates an output file `relate_resample.newick`. 
-
 Please consult the Relate documentation for detailed descriptions of all of these options!
 
 Note that `--first_bp` and `--last_bp` must both refer to the site of interest, which must be polymorphic in the `.haps` file.
 
-At the end of all of this, you should end up with a file titled `relate_resample.palm`. That is a binary file containing information on the SNP coalescence times.
+At the end of all of this, you should end up with an output file titled `relate_resample.timeb`. That is a binary file containing information on the SNP coalescence times and other metadata (e.g. position, ancestral/derived alleles, etc)
